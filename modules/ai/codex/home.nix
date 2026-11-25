@@ -35,7 +35,6 @@
     settings = {
       model = "spark-x2.6";
       model_provider = "spark";
-      preferred_auth_method = "apikey";
       forced_login_method = "api";
       model_reasoning_effort = "high";
       model_providers.spark = {
