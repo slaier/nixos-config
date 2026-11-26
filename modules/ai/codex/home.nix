@@ -55,6 +55,7 @@
         ];
         status_line_use_colors = true;
       };
+      check_for_update_on_startup = false;
     };
     mutableSettings = true;
   };
