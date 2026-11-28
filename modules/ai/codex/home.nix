@@ -43,8 +43,11 @@
         base_url = "https://maas-api.cn-huabei-1.xf-yun.com/v1";
         wire_api = "responses";
         env_key = "SPARK_API_KEY";
-        env_key_instructions = "设置 APIKEY 为讯飞平台 APIKEY";
+        env_key_instructions = "Set APIKEY to the iFlytek platform API key";
       };
+      sandbox_workspace_write.writable_roots = [
+        (config.xdg.cacheHome + "/nix")
+      ];
       tui = {
         screen_reader_detection_done = true;
         status_line = [
