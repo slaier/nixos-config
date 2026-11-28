@@ -1,6 +1,7 @@
 { config, pkgs, ... }:
 {
   home.packages = with pkgs; [
+    bubblewrap
     nur.repos.natsukium.playwright-cli
     rtk
   ];
