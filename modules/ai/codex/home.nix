@@ -45,9 +45,19 @@
         env_key = "SPARK_API_KEY";
         env_key_instructions = "Set APIKEY to the iFlytek platform API key";
       };
-      sandbox_workspace_write.writable_roots = [
-        (config.xdg.cacheHome + "/nix")
-      ];
+      default_permissions = "project-edit";
+      features.network_proxy = true;
+      permissions.project-edit = {
+        extends = ":workspace";
+        filesystem = {
+          "${config.xdg.cacheHome}/nix" = "write";
+        };
+        network = {
+          enabled = true;
+          allow_upstream_proxy = true;
+          domains."*" = "allow";
+        };
+      };
       tui = {
         screen_reader_detection_done = true;
         status_line = [
