@@ -51,11 +51,13 @@
         extends = ":workspace";
         filesystem = {
           "${config.xdg.cacheHome}/nix" = "write";
+          "${config.xdg.stateHome}/nix" = "write";
         };
         network = {
           enabled = true;
           allow_upstream_proxy = true;
           domains."*" = "allow";
+          dangerously_allow_all_unix_sockets = true;
         };
       };
       tui = {
