@@ -5,10 +5,12 @@
     nur.repos.natsukium.playwright-cli
     rtk
   ];
+  sops.secrets.exa_api_key = { };
   sops.secrets.github_mcp_pat = { };
   sops.secrets.spark_api_key = { };
   sops.templates."codex.env" = {
     content = ''
+      EXA_API_KEY=${config.sops.placeholder.exa_api_key}
       GITHUB_PAT_TOKEN=${config.sops.placeholder.github_mcp_pat}
       SPARK_API_KEY=${config.sops.placeholder.spark_api_key}
     '';
@@ -48,6 +50,10 @@
         env_key_instructions = "Set APIKEY to the iFlytek platform API key";
       };
       mcp_servers = {
+        exa = {
+          url = "https://mcp.exa.ai/mcp";
+          bearer_token_env_var = "EXA_API_KEY";
+        };
         github = {
           url = "https://api.githubcopilot.com/mcp/";
           bearer_token_env_var = "GITHUB_PAT_TOKEN";
