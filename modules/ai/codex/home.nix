@@ -45,6 +45,7 @@
       model_providers.spark = {
         name = "Spark X2.5";
         base_url = "https://maas-api.cn-huabei-1.xf-yun.com/v1";
+        model_catalog_url = "https://maas-api.cn-huabei-1.xf-yun.com/v1/models";
         wire_api = "responses";
         env_key = "SPARK_API_KEY";
         env_key_instructions = "Set APIKEY to the iFlytek platform API key";
@@ -81,7 +82,10 @@
         };
       };
       default_permissions = "project-edit";
-      features.network_proxy = true;
+      features = {
+        api_key_model_discovery = true;
+        network_proxy = true;
+      };
       permissions.project-edit = {
         extends = ":workspace";
         filesystem = {
