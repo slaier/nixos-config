@@ -2,6 +2,7 @@
 {
   home.packages = with pkgs; [
     bubblewrap
+    herdr
     nur.repos.natsukium.playwright-cli
     rtk
   ];
@@ -26,6 +27,16 @@
             {
               type = "command";
               command = "rtk hook codex";
+            }
+          ];
+        }
+      ];
+      SessionStart = [
+        {
+          hooks = [
+            {
+              type = "command";
+              command = "bash ${pkgs.herdr}/share/herdr/integrations/codex/herdr-agent-state.sh session";
             }
           ];
         }
