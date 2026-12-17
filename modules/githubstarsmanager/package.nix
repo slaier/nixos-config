@@ -7,12 +7,12 @@
 }:
 
 let
-  version = "0.9.2";
+  version = "0.9.3";
   src = fetchFromGitHub {
     owner = "AmintaCCCP";
     repo = "GithubStarsManager";
     rev = "v${version}";
-    hash = "sha256-LD0av/nWI5Vf5nneRWteRVEpso/TVaQfcWZ4vLCQP9E=";
+    hash = "sha256-Aq674mJKH698ISPF15EqL8A0s8wfY+7s9qjxifdP+1U=";
   };
 
   frontend = buildNpmPackage {
@@ -21,7 +21,7 @@ let
     nodejs = nodejs_22;
     npmDeps = fetchNpmDeps {
       inherit version src;
-      hash = "sha256-7xaw1oSthA7UsblXqae2toCc9BTv8i6EsDVzBk7y7Vk=";
+      hash = "sha256-1JIMNEuTKSRuFObnOK+983z/uGJkTDEPRZsjqM+NN0s=";
     };
     installPhase = ''
       runHook preInstall
@@ -35,7 +35,7 @@ let
     inherit version src;
     nodejs = nodejs_22;
     sourceRoot = "source/server";
-    npmDepsHash = "sha256-DR/7otmppBpKhZK/R23raNWXuHmvV7AsXDQarAhK0o8=";
+    npmDepsHash = "sha256-4e+LIO+aNHpNsc1p4xyqfhXSL8RiqgZSbqKlF0Zt91I=";
     nativeBuildInputs = [ python3 ];
     postBuild = "npm prune --omit=dev";
     installPhase = ''
