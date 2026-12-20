@@ -53,6 +53,7 @@
       model_provider = "spark";
       forced_login_method = "api";
       model_reasoning_effort = "low";
+      plan_mode_reasoning_effort = "low";
       model_providers.spark = {
         name = "Spark X2.5";
         base_url = "https://maas-api.cn-huabei-1.xf-yun.com/v1";
