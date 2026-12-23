@@ -8,12 +8,10 @@
   ];
   sops.secrets.exa_api_key = { };
   sops.secrets.github_mcp_pat = { };
-  sops.secrets.spark_api_key = { };
   sops.templates."codex.env" = {
     content = ''
       EXA_API_KEY=${config.sops.placeholder.exa_api_key}
       GITHUB_PAT_TOKEN=${config.sops.placeholder.github_mcp_pat}
-      SPARK_API_KEY=${config.sops.placeholder.spark_api_key}
     '';
     path = "${config.xdg.configHome}/codex/.env";
   };
@@ -49,18 +47,16 @@
       ponytail-review = pkgs.agent-skills.github.dietrichgebert.ponytail.ponytail-review;
     };
     settings = {
-      model = "spark-x2.6";
-      model_provider = "spark";
+      model_provider = "litellm";
       forced_login_method = "api";
-      model_reasoning_effort = "low";
-      plan_mode_reasoning_effort = "low";
-      model_providers.spark = {
-        name = "Spark X2.5";
-        base_url = "https://maas-api.cn-huabei-1.xf-yun.com/v1";
-        model_catalog_url = "https://maas-api.cn-huabei-1.xf-yun.com/v1/models";
+      model_providers.litellm = {
+        name = "Lite LLM";
+        base_url = "http://localhost:4000/v1";
+        model_catalog_url = "http://localhost:4000/v1/models";
         wire_api = "responses";
-        env_key = "SPARK_API_KEY";
-        env_key_instructions = "Set APIKEY to the iFlytek platform API key";
+        stream_idle_timeout_ms = 7200000;
+        stream_max_retries = 5;
+        request_max_retries = 4;
       };
       mcp_servers = {
         exa = {
