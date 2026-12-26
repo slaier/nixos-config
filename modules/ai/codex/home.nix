@@ -6,11 +6,9 @@
     nur.repos.natsukium.playwright-cli
     rtk
   ];
-  sops.secrets.exa_api_key = { };
   sops.secrets.github_mcp_pat = { };
   sops.templates."codex.env" = {
     content = ''
-      EXA_API_KEY=${config.sops.placeholder.exa_api_key}
       GITHUB_PAT_TOKEN=${config.sops.placeholder.github_mcp_pat}
     '';
     path = "${config.xdg.configHome}/codex/.env";
@@ -61,10 +59,6 @@
         request_max_retries = 4;
       };
       mcp_servers = {
-        exa = {
-          url = "https://mcp.exa.ai/mcp";
-          bearer_token_env_var = "EXA_API_KEY";
-        };
         github = {
           url = "https://api.githubcopilot.com/mcp/";
           bearer_token_env_var = "GITHUB_PAT_TOKEN";
