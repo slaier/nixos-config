@@ -89,6 +89,7 @@
       };
     in
     {
+      overlays.default = lib.composeManyExtensions overlayList;
       packages.${system} = mylib.flattenAttrset packages;
       formatter.${system} = pkgs.nixfmt-tree;
       nixosConfigurations.${hostname} = lib.nixosSystem {
