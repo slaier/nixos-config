@@ -47,6 +47,8 @@
       ponytail-review = pkgs.agent-skills.github.dietrichgebert.ponytail.ponytail-review;
     };
     settings = {
+      model_reasoning_effort = "max";
+      plan_mode_reasoning_effort = "max";
       model_provider = "litellm";
       forced_login_method = "api";
       model_providers.litellm = {
