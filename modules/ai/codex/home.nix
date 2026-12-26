@@ -2,6 +2,7 @@
 {
   home.packages = with pkgs; [
     bubblewrap
+    ccusage
     herdr
     nur.repos.natsukium.playwright-cli
     rtk
