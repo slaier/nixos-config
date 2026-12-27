@@ -9,7 +9,6 @@ let
     [*]
     np = 4
     no-warmup = true
-    sleep-idle-seconds = 1800
     n-gpu-layers = 99
     flash-attn = on
     kv-unified = true
