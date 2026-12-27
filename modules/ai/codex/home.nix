@@ -14,6 +14,9 @@
     '';
     path = "${config.xdg.configHome}/codex/.env";
   };
+  systemd.user.tmpfiles.rules = [
+    "d /tmp/codex-runtime-${config.home.username} 0700 - - -"
+  ];
   programs.codex = {
     enable = true;
     hooks = {
@@ -48,6 +51,7 @@
     settings = {
       model_reasoning_effort = "max";
       plan_mode_reasoning_effort = "max";
+      show_raw_agent_reasoning = true;
       model_provider = "litellm";
       forced_login_method = "api";
       model_providers.litellm = {
@@ -89,13 +93,14 @@
       default_permissions = "project-edit";
       features = {
         api_key_model_discovery = true;
+        hooks = true;
         network_proxy = true;
       };
       permissions.project-edit = {
         extends = ":workspace";
         filesystem = {
           "${config.xdg.cacheHome}/nix" = "write";
-          "${config.xdg.stateHome}/nix" = "write";
+          "${config.xdg.cacheHome}/treefmt" = "write";
         };
         network = {
           enabled = true;
@@ -103,6 +108,9 @@
           domains."*" = "allow";
           dangerously_allow_all_unix_sockets = true;
         };
+      };
+      shell_environment_policy.set = {
+        XDG_RUNTIME_DIR = "/tmp/codex-runtime-${config.home.username}";
       };
       tui = {
         screen_reader_detection_done = true;
