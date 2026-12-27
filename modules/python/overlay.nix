@@ -13,6 +13,7 @@ let
       pandas-market-calendars = pythonFinal.callPackage ./pandas-market-calendars.nix { };
       finnhub-python = pythonFinal.callPackage ./finnhub-python.nix { };
       finrl-trading = pythonFinal.callPackage ./finrl-trading.nix { };
+      quantstats = pythonFinal.callPackage ./quantstats.nix { };
     };
   };
 in
