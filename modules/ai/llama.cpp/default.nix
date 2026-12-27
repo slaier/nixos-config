@@ -36,14 +36,6 @@ let
     ot = blk\.[0-9]+\.ffn_.*exps.*=CPU
     ctx-size = 131072
 
-    [nvidia/Nemotron-Labs-Cascade-3-30B-A3B]
-    hf = netprojects/Nemotron-Labs-Cascade-3-30B-A3B-GGUF
-    hff = Nemotron-Labs-Cascade-3-30B-A3B-LayerFit-Q4_K_XL.gguf
-    temperature = 1.0
-    top-p = 0.95
-    ot = blk\.[0-9]+\.ffn_.*exps.*=CPU
-    ctx-size = 524288
-
     [tencent/Hy-MT2-7B]
     hf = alexwkleung/Hy-MT2-7B-Abliterated-GGUF:Q4_K_M
     temperature = 0.7

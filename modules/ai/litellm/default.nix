@@ -32,9 +32,9 @@ in
     settings = {
       model_list = [
         {
-          model_name = "llama-cpp/nvidia/Nemotron-Labs-Cascade-3-30B-A3B";
+          model_name = "llama-cpp/Qwen/Qwen4-35B-A3B";
           litellm_params = {
-            model = "openai/nvidia/Nemotron-Labs-Cascade-3-30B-A3B";
+            model = "openai/Qwen/Qwen4-35B-A3B";
             api_base =
               let
                 cfg = config.services.llama-cpp.settings;
@@ -42,7 +42,7 @@ in
               "http://${cfg.host}:${toString cfg.port}/v1";
           };
           model_info = {
-            max_input_tokens = 524288;
+            max_input_tokens = 131072;
             max_output_tokens = 131072;
           };
         }
