@@ -4,6 +4,7 @@
   fonts = {
     enableDefaultPackages = false;
     packages = with pkgs; [
+      corefonts
       dejavu_fonts
       lxgw-neoxihei
       lxgw-wenkai
