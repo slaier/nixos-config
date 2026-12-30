@@ -43,7 +43,6 @@
       ];
     };
     skills = {
-      grilling = pkgs.agent-skills.github.mattpocock.skills.grilling;
       playwright-cli = pkgs.agent-skills.github.microsoft.playwright-cli.playwright-cli;
       ponytail-simplify = ../opencode/skills/ponytail-simplify;
     };
