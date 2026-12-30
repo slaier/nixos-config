@@ -66,28 +66,13 @@
           url = "https://api.githubcopilot.com/mcp/";
           bearer_token_env_var = "GITHUB_PAT_TOKEN";
           enabled_tools = [
-            "get_commit"
             "get_file_contents"
-            "get_latest_release"
-            "get_release_by_tag"
-            "get_tag"
-            "issue_read"
-            "list_branches"
-            "list_commits"
-            "list_issues"
-            "list_pull_requests"
-            "list_releases"
-            "list_tags"
-            "pull_request_read"
             "search_code"
-            "search_commits"
-            "search_issues"
-            "search_pull_requests"
             "search_repositories"
-            "search_users"
           ];
         };
       };
+      skills.bundled.enabled = false;
       default_permissions = "project-edit";
       features = {
         api_key_model_discovery = true;
