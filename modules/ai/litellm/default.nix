@@ -16,12 +16,14 @@ in
 {
   sops.secrets = {
     nvidia_api_key = { };
-    zai_api_key = { };
+    qwen_api_base = { };
+    qwen_api_key = { };
   };
   sops.templates."litellm.env" = {
     content = ''
       NVIDIA_NIM_API_KEY=${config.sops.placeholder.nvidia_api_key}
-      ZAI_API_KEY=${config.sops.placeholder.zai_api_key}
+      QWEN_AI_PLATFORM_API_BASE=${config.sops.placeholder.qwen_api_base}
+      QWEN_AI_PLATFORM_API_KEY=${config.sops.placeholder.qwen_api_key}
       HTTPS_PROXY=${config.networking.proxy.default}
     '';
   };
@@ -46,14 +48,31 @@ in
             max_output_tokens = 131072;
           };
         }
+        {
+          model_name = "qwen_ai_platform/kimi-k3.1-pro";
+          litellm_params = {
+            model = "openai/kimi-k3.1-pro";
+            api_base = "os.environ/QWEN_AI_PLATFORM_API_BASE";
+            api_key = "os.environ/QWEN_AI_PLATFORM_API_KEY";
+          };
+          model_info = {
+            mode = "responses";
+            supported_endpoints = [ "/v1/responses" ];
+            supports_reasoning = true;
+            supports_max_reasoning_effort = true;
+            reasoning_effort_levels = [
+              "low"
+              "high"
+              "max"
+            ];
+            default_reasoning_effort = "max";
+            max_input_tokens = 1048576;
+          };
+        }
       ]
       ++ (gen_provider_models "nvidia_nim" "NVIDIA_NIM_API_KEY" [
         "nvidia/nemotron-3.5-super-vl-120b-a12b"
         "z-ai/glm-5.3-flash"
-      ])
-      ++ (gen_provider_models "zai" "ZAI_API_KEY" [
-        "glm-5.4"
-        "glm-5.3-flash"
       ]);
       litellm_settings = {
         drop_params = true;
