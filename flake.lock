@@ -69,17 +69,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1683347392,
-        "narHash": "sha256-snW+8pJvBQ1B11FmUf6kSgARZW5OvW9uXgxA2VrlzcQ=",
+        "lastModified": 1781429026,
+        "narHash": "sha256-wFi5pCKgOJ9pBQq2peq8nHP5pWII0HFxqpvttio/onI=",
         "owner": "VandalByte",
-        "repo": "darkmatter-grub-theme",
-        "rev": "efe1abbde0aa9410217247d415ff734583af9711",
-        "type": "gitlab"
+        "repo": "darkmatter-grub2-theme",
+        "rev": "42ed4b9e786b32946f1d14c4018d2215be061020",
+        "type": "github"
       },
       "original": {
         "owner": "VandalByte",
-        "repo": "darkmatter-grub-theme",
-        "type": "gitlab"
+        "repo": "darkmatter-grub2-theme",
+        "type": "github"
       }
     },
     "flake-compat": {
